@@ -396,7 +396,7 @@ body:not([data-lang="zh"]) .product-hero-right .ph-small{font-size:clamp(14px,1.
   .nav-links[style]{
     display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;
     background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--shadow-lg);
-    padding:10px 20px 16px;gap:2px;max-height:calc(100vh - 68px);overflow-y:auto;
+    padding:10px 20px 16px;gap:2px;max-height:calc(100vh - 68px);overflow-y:auto;z-index:60;
   }
   .nav-links a{padding:12px 10px;font-size:15.5px;justify-content:flex-start}
   .nav-links{text-align:left;align-items:stretch}

@@ -298,6 +298,22 @@
       else if (act === "back") { prefs.hidden = true; banner.querySelector(".cookie-main").hidden = false; }
       else if (act === "save") consent("custom", analytics ? analytics.checked : false);
     });
+    // 手机端：Cookie 横幅会大面积遮挡导航下拉面板（实测遮挡 62%），
+    // 用户点开汉堡菜单时自动最小化横幅；关闭菜单后恢复
+    var navBtn = document.querySelector(".menu-btn");
+    if (navBtn) {
+      navBtn.addEventListener("click", function () {
+        var links = document.querySelector(".nav-links");
+        var menuOpen = links && links.style.display === "flex";
+        if (banner.classList.contains("show") && !banner.hidden) {
+          banner.classList.remove("show");
+          banner.dataset.autoMinimized = "1";
+        } else if (banner.dataset.autoMinimized === "1" && !menuOpen) {
+          banner.classList.add("show");
+          delete banner.dataset.autoMinimized;
+        }
+      });
+    }
     banner.hidden = false;
     requestAnimationFrame(function () {
       requestAnimationFrame(function () { banner.classList.add("show"); });
